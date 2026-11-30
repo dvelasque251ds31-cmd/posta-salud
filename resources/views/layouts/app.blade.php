@@ -58,6 +58,6 @@
 </body>
 @if (auth()->user()->tieneRol('administrador'))
     <li><a href="{{ route('personal-medico.index') }}">Personal médico</a></li>
-@endif
-
+    <li><a href="{{ route('usuarios.index') }}">Usuarios</a></li>
+    @endif
 </html>
