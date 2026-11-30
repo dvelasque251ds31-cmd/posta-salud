@@ -4,7 +4,7 @@
  
 @section('contenido')
     <hgroup>
-        <h1>Personal médico</h1>
+        <h1>Nuevo médico</h1>
         <p>{{ $personal->total() }} profesionales encontrados</p>
     </hgroup>
  
@@ -32,7 +32,7 @@
     </form>
  
     <p><a href="{{ route('personal-medico.create') }}" role="button">
-        + Registrar profesional</a></p>
+        + Registrar Medico</a></p>
  
     <table>
         <thead>

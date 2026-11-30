@@ -16,15 +16,17 @@
 <body>
     <header class="container">
         <nav>
-            <ul><li><strong>{{ config('app.name') }}</strong></li></ul>
-            <ul>
-                <li><a href="{{ route('pacientes.index') }}">Pacientes</a></li>
-                <li><a href="#">Pacientes</a></li>
-                <li><a href="{{ route('personal-medico.index') }}">Personal médico</a></li>
-                <li><a href="#">Citas</a></li>
-                <li><a href="#">Atenciones</a></li>
-            </ul>
-        </nav>
+    <ul>
+        <li><strong><a href="{{ route('inicio') }}">Posta de Salud</a></strong></li>
+    </ul>
+    <ul>
+        <li><a href="{{ route('inicio') }}">Inicio</a></li>
+        <li><a href="{{ route('pacientes.index') }}">Pacientes</a></li>
+        <li><a href="{{ route('personal-medico.index') }}">Personal médico</a></li>
+        <li><a href="#">Citas</a></li>
+        <li><a href="#">Atenciones</a></li>
+    </ul>
+</nav>
     </header>
     <main class="container">
         @if (session('ok'))

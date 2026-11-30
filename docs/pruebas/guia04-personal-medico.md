@@ -1,6 +1,6 @@
 # Pruebas del módulo Personal médico (Guía 04)
  
-Fecha: dd/mm/aaaa · Responsable: TU NOMBRE
+Fecha: dd/mm/aaaa · Responsable: KELLY IDANIA TORRE MAMANI
  
 | Caso | Resultado | Observación |
 |------|-----------|-------------|

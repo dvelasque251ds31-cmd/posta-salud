@@ -1,6 +1,6 @@
 # Pruebas unitarias del módulo Pacientes (Guía 03)
  
-Fecha: dd/mm/aaaa · Responsable: TU NOMBRE
+Fecha: dd/mm/aaaa · Responsable: KELLY IDANIA TORRE MAMANI
  
 | Caso | Resultado | Observación |
 |------|-----------|-------------|
