@@ -17,30 +17,33 @@
 </head>
 <body>
     <header class="container">
-    <nav>
-        <ul><li><strong>{{ config('app.name') }}</strong></li></ul>
- 
-        @auth
-            <ul>
-                <li><a href="{{ route('inicio') }}">Inicio</a></li>
-                <li><a href="{{ route('pacientes.index') }}">Pacientes</a></li>
-                <li><a href="{{ route('personal-medico.index') }}">Personal médico</a></li>
-                <li><a href="#">Citas</a></li>
-                <li><a href="#">Atenciones</a></li>
-            </ul>
-            <ul>
-                <li><small>{{ auth()->user()->name }}
-                    · {{ auth()->user()->nombreRol() }}</small></li>
-                <li>
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit" class="secondary outline">Salir</button>
-                    </form>
-                </li>
-            </ul>
-        @endauth
-    </nav>
-</header>
+        <nav>
+            <ul><li><strong>{{ config('app.name') }}</strong></li></ul>
+
+            @auth
+                <ul>
+                    <li><a href="{{ route('inicio') }}">Inicio</a></li>
+                    <li><a href="{{ route('pacientes.index') }}">Pacientes</a></li>
+                    @if (auth()->user()->tieneRol('administrador'))
+                        <li><a href="{{ route('personal-medico.index') }}">Personal médico</a></li>
+                        <li><a href="{{ route('usuarios.index') }}">Usuarios</a></li>
+                    @endif
+                    <li><a href="#">Citas</a></li>
+                    <li><a href="#">Atenciones</a></li>
+                </ul>
+                <ul>
+                    <li><small>{{ auth()->user()->name }}
+                        · {{ auth()->user()->nombreRol() }}</small></li>
+                    <li>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="secondary outline">Salir</button>
+                        </form>
+                    </li>
+                </ul>
+            @endauth
+        </nav>
+    </header>
 
     <main class="container">
         @if (session('ok'))
@@ -49,15 +52,11 @@
         @if (session('error'))
             <article class="aviso-error">{{ session('error') }}</article>
         @endif
- 
+
         @yield('contenido')
     </main>
     <footer class="container">
         <small>DS1406 Tecnología Backend - IES Túpac Amaru</small>
     </footer>
 </body>
-@if (auth()->user()->tieneRol('administrador'))
-    <li><a href="{{ route('personal-medico.index') }}">Personal médico</a></li>
-    <li><a href="{{ route('usuarios.index') }}">Usuarios</a></li>
-    @endif
 </html>
