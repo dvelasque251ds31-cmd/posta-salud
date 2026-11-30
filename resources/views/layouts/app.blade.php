@@ -56,4 +56,8 @@
         <small>DS1406 Tecnología Backend - IES Túpac Amaru</small>
     </footer>
 </body>
+@if (auth()->user()->tieneRol('administrador'))
+    <li><a href="{{ route('personal-medico.index') }}">Personal médico</a></li>
+@endif
+
 </html>

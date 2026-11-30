@@ -43,3 +43,6 @@
     </table>
     {{ $pacientes->links() }}
 @endsection
+@if (auth()->user()->tieneRol('administrador', 'recepcion'))
+    <p><a href="{{ route('pacientes.create') }}" role="button">+ Registrar paciente</a></p>
+@endif
