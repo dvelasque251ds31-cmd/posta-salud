@@ -43,6 +43,8 @@ Route::middleware('auth')->group(function () {
         Route::resource('pacientes', PacienteController::class)
             ->only(['create', 'store', 'edit', 'update']);
 
+        Route::get('citas/disponibilidad', [CitaController::class, 'disponibilidad'])
+            ->name('citas.disponibilidad');
         Route::get('citas/crear', [CitaController::class, 'create'])
             ->name('citas.create');
         Route::post('citas', [CitaController::class, 'store'])

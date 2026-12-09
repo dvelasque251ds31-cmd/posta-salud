@@ -8,7 +8,7 @@
             <h1 style="margin:0;">Citas médicas</h1>
             <p class="texto-suave" style="margin:.25rem 0 0;">Agenda y seguimiento de atenciones programadas</p>
         </div>
-        @if (auth()->user()->tieneRol('administrador', 'recepcionista'))
+        @if (auth()->user()->tieneRol('administrador', 'recepcion'))
             <a href="{{ route('citas.create') }}" role="button">+ Nueva cita</a>
         @endif
     </div>
@@ -94,7 +94,7 @@
                             <td><x-estado-cita :estado="$cita->estado" /></td>
                             <td style="white-space:nowrap;">
                                 <a href="{{ route('citas.show', $cita) }}">Ver</a>
-                                @if ($cita->esEditable() && auth()->user()->tieneRol('administrador', 'recepcionista'))
+                                @if ($cita->esEditable() && auth()->user()->tieneRol('administrador', 'recepcion'))
                                     · <a href="{{ route('citas.edit', $cita) }}">Editar</a>
                                 @endif
                             </td>
