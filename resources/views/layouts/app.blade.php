@@ -6,13 +6,10 @@
     <title>@yield('titulo', 'Inicio') - {{ config('app.name') }}</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
     <style>
-        .aviso-ok    { border-left: 6px solid #2f7d52; }
-        .aviso-error { border-left: 6px solid #b3261e; }
-        .acciones    { display: flex; gap: 1rem; align-items: center; }
-        .estado-activo   { background: #e6f2ea; color: #2f7d52; }
-        .estado-inactivo { background: #f6e3e3; color: #b3261e; }
-        nav form   { margin: 0; }
-        nav button { margin: 0; padding: .35rem .9rem; }
+        .est-pendiente  { background: #fbf4e6; color: #8a5a00; }
+        .est-confirmada { background: #e6f2ea; color: #1f6b45; }
+        .est-atendida   { background: #e8f0f8; color: #2d5b8a; }
+        .est-cancelada  { background: #f6e3e3; color: #b3261e; }
     </style>
 </head>
 <body>
