@@ -25,7 +25,7 @@
                         <li><a href="{{ route('personal-medico.index') }}">Personal médico</a></li>
                         <li><a href="{{ route('usuarios.index') }}">Usuarios</a></li>
                     @endif
-                    <li><a href="#">Citas</a></li>
+                    <li><a href="{{ route('citas.index') }}">Citas</a></li>
                     <li><a href="#">Atenciones</a></li>
                 </ul>
                 <ul>
@@ -43,8 +43,8 @@
     </header>
 
     <main class="container">
-        @if (session('ok'))
-            <article class="aviso-ok">{{ session('ok') }}</article>
+        @if (session('ok') || session('exito'))
+            <article class="aviso-ok">{{ session('ok') ?? session('exito') }}</article>
         @endif
         @if (session('error'))
             <article class="aviso-error">{{ session('error') }}</article>
